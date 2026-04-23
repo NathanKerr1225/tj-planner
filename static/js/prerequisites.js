@@ -31,7 +31,7 @@ function validate(grid, ms_courses) {
         // The main courses + online
         for(let i = 1; i<9; i++){
             for(course of year[i]){
-                state.past.add(course);
+                state.present.add(course);
             }
         }
         if (location.year === 3) {
@@ -40,12 +40,13 @@ function validate(grid, ms_courses) {
         for(location.index = 1; location.index < 9; location.index++){
             year_results.push(checkBox(year[location.index], state, location));
         }
+        state.validity.push(year_results);
         for(let i = 1; i<9; i++){
             for(course of year[i]){
-                state.present.add(course);
+                state.past.add(course);
             }
         }
-        state.validity.push(year_results);
+        state.present.clear();
     }
 
     // Check conditions depending only on the final courses
