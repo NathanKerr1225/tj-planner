@@ -102,6 +102,9 @@
                                 <div id="desc-{{course.id}}" class="catalog__entry__description collapse" data-parent="#catalog">
                                     <p><em>{{ course.num }}</em></p>
                                     <p><strong>Prerequisites:</strong> {% if course.prereq_string|length > 0 %} {{ course.prereq_string }} {% else %} None {% endif %}</p>
+                                    {% if course.coreq_string|length > 0 %}
+                                        <p><strong>Corequisites:</strong>  {{ course.coreq_string }}</p>
+                                    {% endif %}
                                     <p>
                                         <strong>Weighting:</strong> {{ 4.0 + course.weight }}
                                         {% if course.weight == 0 %}

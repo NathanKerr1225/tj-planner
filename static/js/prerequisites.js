@@ -117,7 +117,7 @@ function checkCourse(course_id, other, state, location) {
     }
 
     // Update the status
-    return checkTree(course.prereqs, state.past, state.present, other);
+    return checkTree(course.prereqs, course.coreqs, state.past, state.present, other);
 }
 
 function checkLabs(status) {
@@ -125,8 +125,8 @@ function checkLabs(status) {
     for (var lab_id in labs) {
         let requirements = labs[lab_id].prereqs;
         let recommendations = labs[lab_id].recommended;
-        let reqMet = checkTree(requirements, status.past, status.present, null);
-        let recMet = checkTree(recommendations, status.past, status.present, null);
+        let reqMet = checkTree(requirements, [], status.past, status.present, null);
+        let recMet = checkTree(requirements, recommendations, status.past, status.present, null);
         if (reqMet.length === 0) {
             if(recMet.length === 0) {
                 result[lab_id] = 2;
@@ -142,18 +142,29 @@ function checkLabs(status) {
     return result;
 }
 
-function checkTree(tree, past, present, other_sem) {
-    if (tree === undefined || tree.length === 0) {
+function checkTree(prereqs, coreqs, past, present, other_sem) {
+    if ((prereqs === undefined || prereqs.length === 0) && (coreqs === undefined || coreqs.length === 0)) {
         // No prerequisites? Let it go.
         return [];
     }
+
+    all_reqs = structuredClone(prereqs);
+    if (coreqs[0] !== undefined) {
+        for (let i = 0; i < all_reqs.length; i++) {
+            for (let j = 0; j < coreqs[0].length; j++) {
+                // technically this only works if there's one set of coreqs but there arent any courses with multiple
+                all_reqs[i].push(coreqs[0][j] + "C");
+            }
+        }
+    }
+
     var total_unmet = [];
-    for (var i = 0; i < tree.length; i++) {
+    for (var i = 0; i < all_reqs.length; i++) {
         // Check every set for matching
         let unmet = [];
 
-        for (var j = 0; j < tree[i].length; j++) {
-            let prereq = tree[i][j];
+        for (var j = 0; j < all_reqs[i].length; j++) {
+            let prereq = all_reqs[i][j];
             let isCoreq = false;
             if (prereq.charAt(prereq.length-1) == 'C'){
                 prereq = prereq.substring(0, prereq.length-1);
