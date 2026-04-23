@@ -1,24 +1,16 @@
-const PE_9 = "1569";
-const PE_10 = "1570";
-const WORLD_HISTORY_2 = "6911";
-const VA_US_GOV = "6863";
-const US_VA_HISTORY = "6863";
-const PSYCHOLOGY = "6915";
-const RS1 = "10602";
-const MATHS = ["10597", "10598", "10595", "11344", "10600", "1352"];
-const AP_MACRO_MICRO = "10678";
-const SELF_EPF = "11248";
+const PE_9 = "40050";
+const PE_10 = "40051";
+const MATHS = ["39828", "42348", "41899", "42375", "40269"];
+const HISTORY = "40961"; // This is actually just ancient civ but it fulfills the requirement so who cares
+const AP_MACRO_MICRO = "41882";
 const EPF = "1533";
-const EPF_HONORS = "11431";
 
 const LANGUAGE = {
-    "chinese": ["5145", "5146", "5147"],
-    "french": ["1419", "1424", "1426"],
-    "german": ["1435", "1440", "1442"],
-    "japanese": ["1522", "1524", "1526"],
-    "latin": ["1448", "1452", "1453"],
-    "russian": ["1461", "1462", "1463"],
-    "spanish": ["1465", "1472", "1475"],
+    "chinese": ["41095", "40407", "40441"],
+    "french": ["40240", "40359", "40018"],
+    "german": ["40167", "40166", "40291"],
+    "latin": ["40222", "40238", "40328"],
+    "spanish": ["39956", "40256", "40368"],
 };
 
 const ICONS = {

@@ -196,23 +196,7 @@
                                     <div id="desc-{{lab}}" class="catalog__entry__description collapse" data-parent="#lab-list">
                                         <p><em>{{ labs[lab].num }}</em></p>
                                         <p><strong>Prerequisites:</strong> <!--TODO: Make prerequisites string include indication of coreq status-->
-                                            {% if labs[lab].prereqs %}
-                                                {% for prereq in labs[lab].prereqs %}
-                                                    {% for course_id in prereq %}
-                                                        {% set course = courses[course_id.replace("C", "")] %}
-                                                        {% if not loop.last %}
-                                                            {{ course.short_name }}, 
-                                                        {% else %}
-                                                            {{ course.short_name }}
-                                                        {% endif %}
-                                                    {% endfor %}
-                                                    {% if not loop.last %}
-                                                        or
-                                                    {% endif %}
-                                                {% endfor %}
-                                            {% else %}
-                                                None
-                                            {% endif %}
+                                                {{ labs[lab].prereq_string }}
                                         </p>
                                         <p><strong>Recommended:</strong> 
                                             {% if labs[lab].recommended %}
@@ -220,7 +204,7 @@
                                                     {% for i in rec %}
                                                         {% set course = courses[i] %}
                                                         {% if not loop.last %}
-                                                            {{ course.short_name }}, 
+                                                            {{ course.short_name }} and 
                                                         {% else %}
                                                             {{ course.short_name }}
                                                         {% endif %}
@@ -283,11 +267,11 @@
                     <label class="col-sm-4" for="ms-math">Highest math:</label>
                     <select class="form-control col-sm-8" id="ms-math" onchange="onUpdate()">
                         <option value="0">Algebra 1</option>
-                        <option value="2">Geometry (TJ Math 1/2 equivalent)</option>
-                        <option value="3">Algebra 2 (TJ Math 3 equivalent)</option>
-                        <option value="4">Trigonometry (TJ Math 4 equivalent)</option>
-                        <option value="5">Precalculus (TJ Math 5 equivalent)</option>
-                        <option value="6">Calculus</option>
+                        <option value="1">Geometry</option>
+                        <option value="2">Algebra 2</option>
+                        <option value="3">Precalculus</option>
+                        <option value="4">Honors Precalculus w/ Trigonometry</option>
+                        <option value="5">Calculus</option>
                     </select>
                 </div>
                 <div class="form-group row">
@@ -313,6 +297,17 @@
                         </label>
                         <label class="btn btn-outline-secondary active">
                           <input type="radio" name="options" id="ms-epf-no" autocomplete="off" checked onchange="onUpdate()"> No
+                        </label>
+                      </div>
+                </div>
+                <div class="form-group row">
+                    <label class="col-sm-6" for="ms-hist">Did you take HS history? <br>(i.e. are you from Arlington)</label>
+                    <div class="btn-group btn-group-toggle col-sm-6" data-toggle="buttons">
+                        <label class="btn btn-outline-secondary">
+                          <input type="radio" name="options" id="ms-hist-yes" autocomplete="off" onchange="onUpdate()"> Yes
+                        </label>
+                        <label class="btn btn-outline-secondary active">
+                          <input type="radio" name="options" id="ms-hist-no" autocomplete="off" checked onchange="onUpdate()"> No
                         </label>
                       </div>
                 </div>

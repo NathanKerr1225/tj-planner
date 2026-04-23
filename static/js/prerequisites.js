@@ -3,8 +3,6 @@ function validate(grid, ms_courses) {
     var state = {
         past: new Set(ms_courses),
         present: new Set(ms_courses),
-        past_equiv: new Set(),
-        present_equiv: new Set(),
         grad: grad,
         languages: {},
         validity: [],
@@ -28,14 +26,12 @@ function validate(grid, ms_courses) {
         year_results.push(checkBox(year[0], state, location));
         for(course of year[0]){
             state.present.add(course);
-            state.present_equiv.add(courses[course].equivalent); // TODO: make equivalent optional
         }
 
         // The main courses + online
         for(let i = 1; i<9; i++){
             for(course of year[i]){
                 state.past.add(course);
-                state.past_equiv.add(courses[course].equivalent); // TODO: make equivalent optional
             }
         }
         if (location.year === 3) {
@@ -50,11 +46,6 @@ function validate(grid, ms_courses) {
             }
         }
         state.validity.push(year_results);
-    }
-
-    // Was RS taken at all?
-    if(!state.past.has(RS1)) {
-        grad.rs1 = 0;
     }
 
     // Check conditions depending only on the final courses
@@ -78,6 +69,24 @@ function validate(grid, ms_courses) {
         max = Math.max(max, state.languages[language]);
     }
     grad.lang = max;
+
+    // check science requirement
+    for (location.year = 0; location.year < 4; location.year++) {
+        let year = grid[location.year];
+        let sciences = 0;
+
+        for (let i = 0; i < 9; i++) {
+            for (courseid of year[i]) {
+                course = courses[courseid];
+                if (course.category == "Science") {
+                    sciences += course.semester ? 0.5 : 1;
+                }
+            }
+        }
+        if (sciences >= 1) {
+            grad.science++;
+        }
+    }
 
     return {
         validity: state.validity,
@@ -105,12 +114,9 @@ function checkCourse(course_id, other, state, location) {
     if ((location.year < 2 || (location.year === 2 && location.index === 0)) && course.category === "Computer Science") {
         state.grad.cs += 1;
     }
-    if (course.category === "Mathematics" && !state.past.has(RS1) && other != RS1) {
-        state.grad.rs1 = 0;
-    }
 
     // Update the status
-    return checkTree(course.prereqs, state, other);
+    return checkTree(course.prereqs, state.past, state.present, other);
 }
 
 function checkLabs(status) {
@@ -118,8 +124,8 @@ function checkLabs(status) {
     for (var lab_id in labs) {
         let requirements = labs[lab_id].prereqs;
         let recommendations = labs[lab_id].recommended;
-        let reqMet = checkTree(requirements, status, null);
-        let recMet = checkTree(recommendations, status, null);
+        let reqMet = checkTree(requirements, status.past, status.present, null);
+        let recMet = checkTree(recommendations, status.past, status.present, null);
         if (reqMet.length === 0) {
             if(recMet.length === 0) {
                 result[lab_id] = 2;
@@ -135,7 +141,7 @@ function checkLabs(status) {
     return result;
 }
 
-function checkTree(tree, state, other_sem) {
+function checkTree(tree, past, present, other_sem) {
     if (tree === undefined || tree.length === 0) {
         // No prerequisites? Let it go.
         return [];
@@ -152,7 +158,7 @@ function checkTree(tree, state, other_sem) {
                 prereq = prereq.substring(0, prereq.length-1);
                 isCoreq = true;
             }
-            if (!checkReq(prereq, state, other_sem, isCoreq)) {
+            if (!(past.has(prereq) || prereq == other_sem || (present.has(prereq) && isCoreq))) {
                 unmet.push(prereq);
             }
         }
@@ -166,8 +172,4 @@ function checkTree(tree, state, other_sem) {
     }
 
     return total_unmet;
-}
-
-function checkReq(prereq, state, other_sem, isCoreq) {
-    return state.past.has(prereq) || prereq == other_sem || state.past_equiv.has(prereq) || ((state.present.has(prereq) || state.present_equiv.has(prereq)) && isCoreq);
 }

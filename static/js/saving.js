@@ -4,6 +4,7 @@ function getSettings() {
         lang: $("#ms-lang").val(),
         lang_lvl: $("#ms-lang-level").val(),
         epf: $("#ms-epf-yes").prop("checked"),
+        history: $("#ms-hist-yes").prop("checked"),
         mentorship: $("#mentorshipCheck").is(":checked")
     }; 
 }
@@ -14,9 +15,13 @@ function setSettings(settings) {
     $("#ms-lang-level").val(settings.lang_lvl);
     if(settings.epf) {
         $("#ms-epf-yes").click();
-    }
-    else{
+    } else {
         $("#ms-epf-no").click();
+    }
+    if (settings.epf) {
+        $("#ms-hist-yes").click();
+    } else {
+        $("#ms-hist-no").click();
     }
     $("#mentorshipCheck").prop("checked", settings.mentorship);
     updateMentorship();

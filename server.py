@@ -80,9 +80,10 @@ def index():
                             labs = labs, kebab = kebab, info = info, version = version, version_url = version_url,
                             requirements=[
                                 ("math", "4 Math credits", 4),
-                                ("history", "Fourth history credit", 1),
+                                ("history", "4 History credits", 4),
+                                ("science", "4 Years of science", 4),
+                                ("apscience", "2 AP Sciences", 2),
                                 ("lang", "3 years of a language", 3),
                                 ("pe", "2 PE credits", 2),
                                 ("econ", "Economics", 1),
-                                ("rs1", "RS1 must be first Math class", 1),
                                 ("cs", "CS must be taken before 11th grade", 1),])

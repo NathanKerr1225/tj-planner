@@ -1,12 +1,9 @@
 SIMPLE_CONDITIONS = [
-    ["math", (course) -> course.category == "Mathematics"], # TODO RS1 and Algebra don't count here
-    ["history", (course) -> course.category == "Social Studies" and
-     course.ap == "pre" and course.id != WORLD_HISTORY_2 and
-      course.id != VA_US_GOV and
-       course.id != US_VA_HISTORY],
+    ["math", (course) -> course.category == "Mathematics"],
+    ["history", (course) -> course.category == "Social Studies"],
+    ["apscience", (course) -> course.category == "Science" and course.full_name.includes("AP")]
     ["pe", (course) -> course.equivalent == PE_9 or course.equivalent == PE_10],
-    ["econ", (course) -> course.equivalent == AP_MACRO_MICRO or
-     course.equivalent == SELF_EPF or course.equivalent == EPF or course.equivalent == EPF_HONORS]
+    ["econ", (course) -> course.equivalent == AP_MACRO_MICRO or course.equivalent == EPF]
     # Sometimes the obvious solution works
 ]
 
