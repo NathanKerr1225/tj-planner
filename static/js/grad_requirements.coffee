@@ -1,6 +1,8 @@
 SIMPLE_CONDITIONS = [
     ["math", (course) -> course.category == "Mathematics"],
-    ["history", (course) -> course.category == "Social Studies"],
+    ["history", (course) -> course.category == "Social Studies" and
+     course.ap == "pre" and course.id != WORLD_HISTORY_2 and
+       course.id != US_VA_HISTORY],
     ["apscience", (course) -> course.category == "Science" and course.full_name.includes("AP")]
     ["pe", (course) -> course.equivalent == PE_9 or course.equivalent == PE_10],
     ["econ", (course) -> course.equivalent == AP_MACRO_MICRO or course.equivalent == EPF]

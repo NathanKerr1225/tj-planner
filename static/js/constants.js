@@ -1,5 +1,7 @@
 const PE_9 = "40050";
 const PE_10 = "40051";
+const WORLD_HISTORY_2 = "41646";
+const US_VA_HISTORY = "41647";
 const MATHS = ["39828", "42348", "41899", "42375", "40269"];
 const HISTORY = "40961"; // This is actually just ancient civ but it fulfills the requirement so who cares
 const AP_MACRO_MICRO = "41882";
