@@ -2,18 +2,18 @@ function onUpdate() {
     grad = {
         "math": 0,
         "history": 0,
+        "science": 0,
+        "apscience": 0,
         "lang": 0,
-        "lang2": 0,
         "pe": 0,
         "econ": 0,
-        "rs1": 1, // RS1 starts out "yes", and gets set to "no" later
         "cs": 0
     }
 
     var ms_courses = new Set();
 
     // Add things from previous years
-    let math_courses = parseInt($("#ms-math").val()); // ? Does Algebra 1 correspond to TJ Math 1? If it does, we'd have to change the value in the HTML
+    let math_courses = parseInt($("#ms-math").val());
     for (var i = 0; i<math_courses; i++) {
         ms_courses.add(MATHS[i]+"");
     }
@@ -30,7 +30,10 @@ function onUpdate() {
         $("#ms-lang-level").val("0");
     }
     if ($("#ms-epf-yes").is(":checked")) {
-        ms_courses.add(SELF_EPF);
+        ms_courses.add(EPF);
+    }
+    if ($("#ms-hist-yes").is(":checked")) {
+        ms_courses.add(HISTORY)
     }
 
     var current_courses = readCourses();
