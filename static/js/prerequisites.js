@@ -143,35 +143,52 @@ function checkLabs(status) {
 }
 
 function checkTree(prereqs, coreqs, past, present, other_sem) {
-    if ((prereqs === undefined || prereqs.length === 0) && (coreqs === undefined || coreqs.length === 0)) {
+    return checkPrereqs(prereqs, past, present, other_sem).concat(checkCoreqs(coreqs, past, present, other_sem));
+}
+
+function checkPrereqs(prereqs, past, present, other_sem) {
+    if (prereqs === undefined || prereqs.length === 0) {
         // No prerequisites? Let it go.
         return [];
     }
 
-    all_reqs = structuredClone(prereqs);
-    if (coreqs[0] !== undefined) {
-        for (let i = 0; i < all_reqs.length; i++) {
-            for (let j = 0; j < coreqs[0].length; j++) {
-                // technically this only works if there's one set of coreqs but there arent any courses with multiple
-                all_reqs[i].push(coreqs[0][j] + "C");
-            }
-        }
-    }
-
     var total_unmet = [];
-    for (var i = 0; i < all_reqs.length; i++) {
+    for (var i = 0; i < prereqs.length; i++) {
         // Check every set for matching
         let unmet = [];
 
-        for (var j = 0; j < all_reqs[i].length; j++) {
-            let prereq = all_reqs[i][j];
-            let isCoreq = false;
-            if (prereq.charAt(prereq.length-1) == 'C'){
-                prereq = prereq.substring(0, prereq.length-1);
-                isCoreq = true;
-            }
-            if (!(past.has(prereq) || prereq == other_sem || (present.has(prereq) && isCoreq))) {
+        for (var j = 0; j < prereqs[i].length; j++) {
+            let prereq = prereqs[i][j];
+            if (!(past.has(prereq) || prereq == other_sem)) {
                 unmet.push(prereq);
+            }
+        }
+
+        if (unmet.length > 0) {
+            total_unmet.push(unmet);
+        }
+        else {
+            return [];
+        }
+    }
+
+    return total_unmet;
+}
+
+function checkCoreqs(coreqs, past, present, other_sem) {
+    if (coreqs === undefined || coreqs.length === 0) {
+        return [];
+    }
+
+    var total_unmet = [];
+    for (var i = 0; i < coreqs.length; i++) {
+        // Check every set for matching
+        let unmet = [];
+
+        for (var j = 0; j < coreqs[i].length; j++) {
+            let coreq = coreqs[i][j];
+            if (!(past.has(coreq) || coreq == other_sem || present.has(coreq))) {
+                unmet.push(coreq);
             }
         }
 
